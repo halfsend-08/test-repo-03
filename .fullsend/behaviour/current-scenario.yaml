@@ -1,0 +1,17 @@
+ops:
+    - description: Emit review JSON
+      op: write_fixture
+      args: output/agent-result.json, fixtures/review/comment-with-risk.json
+      content: |
+        {
+          "action": "comment",
+          "pr_number": 1,
+          "repo": "owner/repo",
+          "head_sha": "f6ae4f47609eb24000f8de2f5955f71029acf2ca",
+          "body": "Behaviour smoke: the review result for this run.",
+          "risk_assessment": {
+            "score": 1,
+            "level": "low",
+            "rationale": "Behaviour smoke: a one-line text change."
+          }
+        }
